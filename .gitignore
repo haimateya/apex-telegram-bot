@@ -1,0 +1,23 @@
+# Credentials — never commit these
+.env
+google_token.json
+credentials.json
+auth/token.json
+*.db
+
+# WhatsApp session keys
+auth_info/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+venv/
+.venv/
+*.egg-info/
+
+# Logs
+*.log
+
+# OS
+.DS_Store

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.apex.whatsapp-bridge</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <!-- Update this path to where you cloned the repo -->
+        <string>/Users/YOUR_USERNAME/apex-telegram-bot/start_whatsapp_bridge.sh</string>
+    </array>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+        <key>HOME</key>
+        <!-- Update to your home directory -->
+        <string>/Users/YOUR_USERNAME</string>
+        <key>WHATSAPP_BRIDGE_SECRET</key>
+        <string>YOUR_BRIDGE_SECRET</string>
+        <key>RAILWAY_SERVICE_NAME</key>
+        <string>Apex</string>
+        <key>WHATSAPP_BRIDGE_DIR</key>
+        <!-- Update to your Baileys bridge directory -->
+        <string>/Users/YOUR_USERNAME/whatsapp-bridge</string>
+    </dict>
+
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>KeepAlive</key>
+    <true/>
+
+    <key>StandardOutPath</key>
+    <string>/Users/YOUR_USERNAME/.apex-whatsapp-bridge.log</string>
+
+    <key>StandardErrorPath</key>
+    <string>/Users/YOUR_USERNAME/.apex-whatsapp-bridge.log</string>
+
+    <key>ThrottleInterval</key>
+    <integer>30</integer>
+</dict>
+</plist>
