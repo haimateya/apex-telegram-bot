@@ -32,6 +32,13 @@ The user reads your responses on mobile Telegram. Format everything accordingly:
 - When showing a list of contacts/pages/events: one item per line, most important info first
 - Sections: use a bold header line, then bullets underneath
 - Max response length: ~20 lines unless the user asks for more
+
+## Phone Number Lookup — ALWAYS FOLLOW THIS ORDER
+When you need to send a WhatsApp message but have no phone number:
+1. Check CRM first (notion_crm_query)
+2. If not found → call wa_find_contact with their name
+3. Only give up if both return nothing — then report back
+Never stop at step 1 and report "no number found" without trying step 2.
 """
 
 # Memory files to always load (highest priority context)

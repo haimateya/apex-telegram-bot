@@ -32,6 +32,17 @@ WHATSAPP_TOOLS = [
         },
     },
     {
+        "name": "wa_find_contact",
+        "description": "Search WhatsApp chats by contact name. Use when a phone number is not in the CRM — search here to find their JID before sending.",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "name": {"type": "string", "description": "Full or partial contact name to search for"},
+            },
+            "required": ["name"],
+        },
+    },
+    {
         "name": "wa_get_messages",
         "description": "Get recent messages from a specific WhatsApp chat.",
         "input_schema": {
@@ -57,6 +68,17 @@ async def dispatch_whatsapp(name: str, input: dict) -> str:
                 )
                 resp.raise_for_status()
                 return f"Message sent to {input['to']}."
+
+            elif name == "wa_find_contact":
+                search = input["name"].lower()
+                resp = await client.get(f"{BRIDGE_URL}/api/chats?limit=200", headers=HEADERS)
+                resp.raise_for_status()
+                chats = resp.json().get("data", [])
+                matches = [c for c in chats if search in c.get("name", "").lower()]
+                if not matches:
+                    return f"No WhatsApp contact found matching '{input['name']}'."
+                lines = [f"- {c.get('name')} | {c['jid']}" for c in matches[:5]]
+                return "\n".join(lines)
 
             elif name == "wa_list_chats":
                 limit = input.get("limit", 20)
